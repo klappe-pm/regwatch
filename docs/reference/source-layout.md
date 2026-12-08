@@ -24,7 +24,7 @@ regwatch/
 
 ## Modules
 
-Modules are listed from the bottom of the dependency order to the top. A module imports only from modules listed above it.
+Modules are listed from the bottom of the dependency order to the top. A module imports only from modules listed above it, except that `register` and `catalogue` import `keys`, `render` imports `design`, and `newsletter` imports `llm`.
 
 | module | owns |
 | --- | --- |
@@ -67,7 +67,7 @@ Modules are listed from the bottom of the dependency order to the top. A module 
 - `server.py` is the only module that listens for connections, and it binds `127.0.0.1` only. Every check it makes has a test that fails without it.
 - `webapi.py` does nothing the commands do not: it calls the same functions in `workspace.py` and `keys.py`, starts at most one run at a time, and no route returns a key.
 - `cli.py` is the only module that prints. The other modules return values and raise exceptions, which makes them usable from a script.
-- Every module declares `__all__`. A name that is not in it is internal.
+- Every module except `__init__.py` and `__main__.py` declares `__all__`. A name that is not in it is internal.
 - Every module is typed and passes `mypy --strict`.
 
 ## Tests by Module

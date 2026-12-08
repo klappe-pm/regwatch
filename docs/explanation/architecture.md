@@ -38,7 +38,7 @@ The modules form layers, and each imports only from the ones below it.
 7. `webapi`, `server`: the JSON interface over the same loaded data and the same operations, and the local server that carries it and the built pages to the browser.
 8. `cli`: the only module that prints, asks questions, parses arguments or sets an exit status.
 
-Analysis and output functions are pure. They take loaded data and an explicit date and return a value, with no clock reads, no file access and no printing. That is what makes them testable with plain dataclasses and what lets a script call them.
+Analysis and output functions are pure. They take loaded data and an explicit date and return a value, with no file access and no printing. `assess_impacts` uses today's date only when none is given. That is what makes them testable with plain dataclasses and what lets a script call them.
 
 ## The Trust Boundaries
 
@@ -54,7 +54,7 @@ A change that adds a way across one of these boundaries somewhere else is a chan
 
 ## The Register Is Immutable
 
-`register.py` reads the files, validates them, and builds frozen dataclasses. After `load_register` returns, nothing in the package can change a row, and nothing writes the files it came from. The only data regwatch keeps between runs is the state directory: stored snapshots, the accepted hashes and the latest ingest candidates. Deleting that directory loses no curated data.
+`register.py` reads the files, validates them, and builds frozen dataclasses. After `load_register` returns, nothing in the package can change a row, and nothing writes the files it came from, except `sources add` and `sources remove`, which rewrite only the sources and jurisdictions files. The only data regwatch keeps between runs is the state directory: stored snapshots, the accepted hashes, the latest ingest candidates, run records and the language model call log. Deleting that directory loses no curated data.
 
 ## The Document Model
 

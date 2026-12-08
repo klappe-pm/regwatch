@@ -32,7 +32,7 @@ Argument errors detected by the parser also exit with status 2.
 
 ## What Gets Written
 
-Commands read the register. Only `sources add` and `sources remove` write it, and only the sources and jurisdictions files. Writes go to exactly these places. `premium` and the Settings page of `ui` change one setting in `regwatch.toml` through the same atomic writer, keep every comment and every other line, and refuse a file they cannot change safely. A path you name is refused if it is a register file, `regwatch.toml`, `seen.json`, `ingest-candidates.json`, or anything inside the state or snapshots directory, whatever its case or links. Paths are compared by identity, not by name.
+Commands read the register. Apart from `init`, which creates a new project's files, only `sources add` and `sources remove` write it, and only the sources and jurisdictions files. Writes go to exactly these places. `premium` and the Settings page of `ui` change settings in `regwatch.toml` through the same atomic writer, keep every comment and every other line, and refuse a file they cannot change safely. A path you name is refused if it is a register file, `regwatch.toml`, `seen.json`, `ingest-candidates.json`, or anything inside the state or snapshots directory, whatever its case or links. Paths are compared by identity, not by name.
 
 | command | writes |
 | --- | --- |

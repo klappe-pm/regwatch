@@ -80,7 +80,7 @@ regwatch --version
 
 ## Quick Start
 
-Set up your own project. `regwatch init` asks where it lives, which focus areas apply to your business (non-alcoholic beverages, alcoholic beverages, cannabis and hemp products, traditional foods, dietary supplements, infant food, pet food, cosmetics), which jurisdictions to watch, which catalogue sources to follow (search as you type, each marked Free, Free Key or Paid), whether local files may be read as sources, and a contact for the User-Agent header. Then it helps you store any API keys, offers to schedule runs and runs once:
+Set up your own project. `regwatch init` asks where it lives, which focus areas apply to your business (non-alcoholic beverages, alcoholic beverages, cannabis and hemp products, traditional foods, dietary supplements, infant food, pet food, cosmetics), which jurisdictions to watch, which catalogue sources to follow (search as you type, each marked Free, Free Key or Paid), whether local files may be read as sources, and a contact for the User-Agent header. Then it helps you store any API keys, offers to schedule runs and offers a first capture and check:
 
 ```bash
 regwatch init --dir ~/my-regwatch
@@ -119,14 +119,30 @@ A run is a series of stages. Each reads the output of the one before it from fil
 | Stage | Command | What it does |
 | --- | --- | --- |
 | Validate | `validate` | Checks the register against the field rules, so an analysis never runs on a dangling reference. |
-| Capture | `capture` | Fetches sources into stored snapshots. The only stage that needs the network, and optional. |
+| Capture | `capture` | Fetches sources into stored snapshots. Optional: `check`, `ingest`, `brief` and `report` can also fetch live with `--fetch`. |
 | Check | `check` | Reduces each source to a signal, hashes it and compares it with the last accepted hash. |
 | Ingest | `ingest` | Turns a Federal Register style response into candidate events, flagged unconfirmed. |
 | Impact | `impact` | Matches obligations against products and ranks the matches by severity and focus. |
 | Brief | `brief` | Builds a daily, weekly or tiered briefing as one document model. |
 | Render | `render` | Turns a saved briefing into Markdown, a web post, a newsletter or a Word document. |
 
-Regwatch flags candidates for human review. A qualified person must confirm each flagged item against the primary source text and current facts before anyone relies on it.
+The change detection path runs from a watched source to a human decision:
+
+```mermaid
+flowchart LR
+    sources["Watched sources in sources.json"] --> capture["capture: fetch each source"]
+    capture --> snapshots["Stored snapshots"]
+    snapshots --> check["check: reduce to a signal and hash it"]
+    check --> compare{"Compare with last accepted hash"}
+    compare -->|"same hash"| unchanged["UNCHANGED"]
+    compare -->|"new or different hash"| changed["NEW or CHANGED"]
+    compare -->|"empty or much shorter"| suspicious["SUSPICIOUS"]
+    changed --> review["Human review"]
+    suspicious --> review
+    review -->|"check --accept"| baseline["Accepted baseline in seen.json"]
+```
+
+Regwatch flags candidates for human review. A qualified person must confirm each flagged item against the primary source text and current facts before anyone relies on it. Nothing becomes the accepted baseline until someone runs `check --accept`.
 
 ## Commands
 
@@ -157,6 +173,8 @@ Regwatch flags candidates for human review. A qualified person must confirm each
 | `regwatch newsletter` | Premium: writes a send-ready newsletter for a period as `.eml`, `.html` and `.txt`; it never sends. |
 | `regwatch document` | Premium: writes a briefing, digest or report in your design as HTML, Word or Markdown. |
 | `regwatch llm` | Premium: turns generated copy on or off and chooses the language model provider. |
+
+Premium is a local switch in `regwatch.toml`. No payment, account or entitlement is involved.
 
 Every command accepts `--help`. The [CLI reference](https://github.com/klappe-pm/regwatch/blob/main/docs/reference/cli.md) covers every option, what each command reads and writes, and the exit statuses.
 

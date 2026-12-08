@@ -4,24 +4,24 @@ This page describes the source catalogue: the file that ships in `regwatch/data/
 
 ## What Ships
 
-As of 2026-10-23 the catalogue holds 575 sources. 93 of them are marked `"verified": false`, because the publisher blocked automated checks or the address could not be confirmed; the `notes` field of each says which. `regwatch sources verify` checks addresses again on demand and never changes the file.
+As of 2026-10-23 the catalogue holds 575 sources. 94 of them are marked `"verified": false`, because the publisher blocked automated checks or the address could not be confirmed; the `notes` field of each says which. `regwatch sources verify` checks addresses again on demand and never changes the file.
 
 | category | sources |
 | --- | --- |
-| `regulation` | 386 |
-| `policy-and-lobbying` | 59 |
+| `regulation` | 388 |
+| `policy-and-lobbying` | 58 |
 | `industry-news` | 40 |
 | `ingredients-supply` | 20 |
 | `commodities-and-forecasts` | 18 |
 | `packaging-materials` | 18 |
 | `logistics-and-trade` | 13 |
 | `manufacturing-and-chemicals` | 11 |
-| `construction-and-facilities` | 10 |
+| `construction-and-facilities` | 9 |
 
 | access | label shown | sources |
 | --- | --- | --- |
-| `free` | Free | 535 |
-| `free-key` | Free Key | 19 |
+| `free` | Free | 537 |
+| `free-key` | Free Key | 17 |
 | `paid` | Paid | 21 |
 
 ## The File
