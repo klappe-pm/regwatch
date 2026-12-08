@@ -5,7 +5,7 @@ Usage: python3 scripts/make-banner.py [--accent HEX] [--regular FONT.ttf] [--bol
 
 The output defaults to .github/regwatch-banner.svg and the wordmark colour to #febc2e.
 
-Follows the house banner style (window chrome, palette, timing, outlined DejaVu Sans Mono) and
+Follows the Stratarc banner (window chrome, palette, timing, outlined DejaVu Sans Mono) and
 changes only the command, the wordmark, the tagline and the result rows. Text is converted to
 paths so the banner renders identically in every viewer, with no font dependency.
 
@@ -94,7 +94,7 @@ def pct(t):
 parts = []
 css = []
 
-# static chrome, identical to the house banner
+# static chrome, identical to the Stratarc banner
 parts.append(
     '<rect x="40" y="28" width="800" height="344" rx="14" fill="url(#bg)" '
     'stroke="#23344a" filter="url(#shadow)"/>'
