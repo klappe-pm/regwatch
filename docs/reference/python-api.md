@@ -1,6 +1,6 @@
 # Python API
 
-This page lists every public function, class and constant in the `regwatch` package, module by module (the heading is the module name inside the `regwatch` package, for example `regwatch.config`), with its signature and what it does. The command line is a thin layer over these functions, and you can call them from your own scripts. A name is public when it appears in its module's `__all__`; everything else is internal and may change without notice. The package is typed, and `mypy --strict` passes on it.
+This page lists the main public functions, classes and constants in the `regwatch` package, and the complete public set is each module's `__all__`, module by module (the heading is the module name inside the `regwatch` package, for example `regwatch.config`), with its signature and what it does. The command line is a thin layer over these functions, and you can call them from your own scripts. A name is public when it appears in its module's `__all__`; everything else is internal and may change without notice. The package is typed, and `mypy --strict` passes on it.
 
 Nothing the package produces is legal advice. Functions that produce documents always include the disclaimer.
 
@@ -15,7 +15,7 @@ Reads `regwatch.toml`. See [configuration](configuration.md) for the keys.
 - `DEFAULT_CONFIG_NAME: str`: `"regwatch.toml"`.
 - `load_config(path: Path) -> Config`: parse and validate a configuration file. Raises `ConfigError`.
 - `ConfigError`: the configuration file is missing, unreadable or invalid.
-- `Config`: frozen dataclass with `base_dir`, `register`, `state_dir`, `snapshots_dir`, `fetch`, `ingest`, `config_path`, `profile`, `catalogue`, `premium` and `llm`, plus the properties `seen_path`, `candidates_path` and `llm_calls_path`. `LlmSettings` holds `enabled`, `provider`, `model`, `max_tokens` and `timeout_seconds`, and `effective_model` is the model a call names. `protected_paths()` returns the register files, the configuration file, the two state files, and the focus catalogue and the extra source catalogue when they are configured, which a user-named output must never overwrite.
+- `Config`: frozen dataclass with `base_dir`, `register`, `state_dir`, `snapshots_dir`, `fetch`, `ingest`, `config_path`, `profile`, `catalogue`, `premium`, `llm`, `document` and `newsletter`, plus the properties `seen_path`, `candidates_path` and `llm_calls_path`. `LlmSettings` holds `enabled`, `provider`, `model`, `max_tokens` and `timeout_seconds`, and `effective_model` is the model a call names. `protected_paths()` returns the register files, the configuration file, the two state files, and the focus catalogue and the extra source catalogue when they are configured, which a user-named output must never overwrite.
 - `CatalogueSettings`: frozen dataclass with `extra`, the `[catalogue]` table.
 - `ProfileSettings`: frozen dataclass with `focus_areas`, `custom_terms` and `catalogue`, the `[profile]` table.
 - `PremiumSettings`: frozen dataclass with `enabled`, the `[premium]` table; false unless the file turns it on.
@@ -332,7 +332,7 @@ The operations `regwatch sources`, `keys` and `run` share with the web app. Noth
 
 The JSON interface behind `regwatch ui`. It never prints, and only a run started with `/api/automations/run` fetches.
 
-- `Api(config_path: Path, today=datetime.date.today, *, system=None, fetcher=None, clock=None)`: the routes over one configuration file, with the same seams as `cli.main`. `handle(method, path, query, body) -> tuple[int, dict | Download]` answers one request and raises `ApiError` for a refusal. `running` is true while a run started by the interface is in progress, and `wait_for_run(timeout)` waits for it. The routes are listed in the [CLI reference](cli.md#ui).
+- `Api(config_path: Path, today=datetime.date.today, *, system=None, fetcher=None, clock=None, poster=None)`: the routes over one configuration file, with the same seams as `cli.main`. `handle(method, path, query, body) -> tuple[int, dict | Download]` answers one request and raises `ApiError` for a refusal. `running` is true while a run started by the interface is in progress, and `wait_for_run(timeout)` waits for it. The routes are listed in the [CLI reference](cli.md#ui).
 - `ApiError(status: int, message: str)`: a refused request; `message` is short and holds no file contents.
 - `Download`: frozen dataclass with `filename`, `content_type` and `data`, a file the browser saves.
 - `SUPPLY_CATEGORIES: tuple[str, ...]`: the catalogue categories the Overview's Supply Chain section lists: `ingredients-supply`, `packaging-materials` and `commodities-and-forecasts`.

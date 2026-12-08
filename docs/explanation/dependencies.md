@@ -30,7 +30,7 @@ regwatch fetches and parses content from the outside world, and it is meant to r
 
 - Feeds that declare a DTD are refused rather than parsed with a hardened library.
 - The Word output is plain: headings, paragraphs and bullets, with no styles or tables.
-- There is no retry logic or connection pooling. A failed fetch is reported and the next run tries again.
+- The fetch client has no retry logic or connection pooling. A failed fetch is reported and the next run tries again; the generated-copy stage retries one busy or failing answer once.
 - There is no HTML tree, so a source cannot be narrowed to one element of a page. Choose a page, a feed or an API that lists only what you care about.
 
 ## The Bar for a New Dependency
@@ -51,3 +51,7 @@ These are installed with `pip install -e '.[test,lint]'` and are not needed to r
 | `pytest-cov` | the coverage report |
 | `ruff` | linting and formatting |
 | `mypy` | strict type checking of the package |
+| `markdown-it-py` | Markdown parsing in the tests |
+| `cmarkgfm` | Markdown rendering in the tests |
+| `hatchling` | the build backend |
+| `build` | building the distribution |

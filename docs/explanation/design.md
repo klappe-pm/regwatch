@@ -13,7 +13,7 @@ regwatch does the tedious part. It reads the sources you list, notices when one 
 ## The Stages of a Run
 
 1. Validate. The register is checked against field rules before anything else, so an analysis never runs on data with a dangling reference.
-2. Capture. Sources are fetched into stored snapshots. This is the only stage that needs the network, and it is optional.
+2. Capture. Sources are fetched into stored snapshots. This is the only stage that refreshes snapshots, and it is optional. `check`, `ingest`, `brief` and `report` can also fetch live with `--fetch`.
 3. Check. Each source is reduced to a signal, hashed and compared with the last accepted hash. The result is `NEW`, `CHANGED`, `UNCHANGED`, `SUSPICIOUS`, `MISSING`, `MANUAL` or `ERROR`.
 4. Ingest. A Federal Register style response is turned into candidate events, flagged unconfirmed.
 5. Impact. Obligations are matched against products and ranked.
@@ -26,7 +26,7 @@ Each stage reads the output of the one before it from files, so you can run any 
 
 The register is the expensive thing: someone read primary text, decided what it means, and wrote it down. If software edited it, you would not know which rows a person had stood behind. A change log that fills itself is no longer a record of what was decided.
 
-So regwatch has no code path that writes the register. The write protection is enforced, not promised: every write goes through one function that refuses a register path, and a test runs every command and checks that the register files are byte for byte unchanged.
+So regwatch never writes the obligations, portfolio or change log. `sources add` and `sources remove` rewrite only the sources and jurisdictions files. The write protection is enforced, not promised: writes go through `state.py`, which refuses a register path for every write to an existing file, and a test checks that the register files are byte for byte unchanged.
 
 The same reasoning is why `check` needs an explicit `--accept`. Recording a baseline is a statement that a person looked at the change. If it happened automatically, the first flag would silence itself.
 
@@ -48,7 +48,7 @@ Severity is a score built from the obligation's status, how soon it takes effect
 
 A register for a real business is wider than the business. Rules about drinks, cosmetics and pet food all pass the three gates for someone who sells only one of them, because the gates match on attributes and not on interest. Focus areas answer a different question: of the candidates, which should a person read first?
 
-A focus area is a named set of words, chosen once during `regwatch init` and kept in the configuration. A candidate that mentions one of the words is in focus. Candidates in focus are listed first and the rest follow under an "outside your focus areas" heading. regwatch ranks and never filters, for the same reason that matching is generous: a rule that matters to you but uses a word nobody thought to list would vanish if the list were a filter, and nobody would know. Under a heading it is merely second. The words are whole words without regard to case, so the reason for a match is easy to read and to correct, and the catalogue is a file the user owns and edits.
+A focus area is a named set of words, chosen once during `regwatch init` and kept in the configuration. A candidate that mentions one of the words is in focus. Candidates in focus are listed first and the rest follow under an "outside your focus areas" heading. regwatch ranks and never filters, for the same reason that matching is generous: a rule that matters to you but uses a word nobody thought to list would vanish if the list were a filter, and nobody would know. Under a heading it is merely second. The words are whole words, with a plural ending allowed, without regard to case, so the reason for a match is easy to read and to correct, and the catalogue is a file the user owns and edits.
 
 The shipped catalogue is general vocabulary. It names no company or product, and it is a starting point: the person who knows the business adds the words that matter to it.
 
@@ -60,12 +60,12 @@ By default `check` reads a stored snapshot instead of the network. This has thre
 
 ## Briefings Are Assembled, Not Written
 
-The briefings are built by code from structured data. They contain only text that is in your register files or is a fixed sentence in the program. There is no language model in the loop, so a briefing cannot contain a statement that nobody wrote. If you want a model to draft a summary, do that outside regwatch and keep the result as a human-reviewed detail record. The reasons are in [design decisions](design-decisions.md).
+The briefings are built by code from structured data. They contain only text that is in your register files or is a fixed sentence in the program. Generated copy from a language model is optional and off by default. It is labelled and shown beside the facts it cites. If you want a model to draft a summary, do that outside regwatch and keep the result as a human-reviewed detail record. The reasons are in [design decisions](design-decisions.md).
 
 ## What Regwatch Leaves to People
 
 - Deciding that a rule applies, or does not.
 - Reading primary text. The hash tells you a page changed, not what changed or whether it matters.
 - Keeping product records accurate. The analysis is only as good as the categories, terms, claims, markets and scopes you record.
-- Scheduling. regwatch runs when you run it.
-- Telling anyone. It prints and writes files; it sends nothing.
+- Scheduling. regwatch runs when you run it, or on a schedule you install with `regwatch schedule` and can remove.
+- Telling anyone. It prints and writes files. It sends nothing, except that generated copy, when enabled, sends facts to the provider you chose.

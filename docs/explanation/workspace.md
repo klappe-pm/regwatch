@@ -33,7 +33,7 @@ The catalogue is package data, `regwatch/data/source-catalogue.json`, a list of 
 | `description` | one sentence on what it publishes |
 | `verified`, `checked` | whether the address was confirmed live, and when |
 
-Choosing a source copies its entry into the user's own sources file, which stays the single list `capture` and `check` read. The catalogue is never read during a run, so a catalogue update cannot change what a register watches until the user chooses again. A test confirms every entry is valid against the schema and that every `url` passes the same scheme and address checks as the fetch client. Addresses move, so the catalogue records when each was checked, and `regwatch sources verify` rechecks them on demand.
+Choosing a source copies its entry into the user's own sources file, which stays the single list `capture` and `check` read. The catalogue is never read during a run, so a catalogue update cannot change what a register watches until the user chooses again. A test confirms every entry is valid against the schema and that every `url` passes the fetch client's URL checks (scheme, characters and credentials). Addresses move, so the catalogue records when each was checked, and `regwatch sources verify` rechecks them on demand.
 
 ## Search
 

@@ -4,9 +4,9 @@ This page records the choices that shaped regwatch, each with the alternative it
 
 The engine was extracted from a private repository where it served one organisation. The decisions below are the ones that turned a single-purpose script into a general engine.
 
-## No Language Model Stage
+## Language Model Stage (Optional)
 
-The engine contains no language model call, no prompt, and no API key handling. Briefings are assembled by code from structured data. The alternative was an optional synthesis stage that asks a model to write summaries. It was left out because the source engine did not have one, because a stage that can write sentences nobody reviewed works against the position that every statement in a briefing traces to a register file or a fixed sentence, and because it would add a credential to a tool designed to read none. Anyone who wants model-written text can produce it outside regwatch and keep it as a detail record, where it is reviewed like any other record.
+The engine has an optional language model stage, off by default, described below. Briefings are assembled by code from structured data. The alternative was an optional synthesis stage that asks a model to write summaries. It was left out because the source engine did not have one, because a stage that can write sentences nobody reviewed works against the position that every statement in a briefing traces to a register file or a fixed sentence, and because it would add a credential to a tool designed to read none. Anyone who wants model-written text can produce it outside regwatch and keep it as a detail record, where it is reviewed like any other record.
 
 If a pluggable stage is added later, it must be off by default, it must read a key only from an environment variable whose name is configured, it must never log the key, and it must pass through the same disclaimer and escaping as everything else.
 

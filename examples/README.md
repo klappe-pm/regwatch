@@ -11,7 +11,7 @@ This directory holds a complete, working regwatch project built from synthetic d
 | `snapshots/` | stored copies of four of the five sources, so `check` works offline |
 | `ingest-response.json` | a saved response in the shape of the Federal Register API, with three invented documents |
 
-The jurisdictions form two small trees. Northland is a country with three regions, one of them tracked only through an aggregate marker. Southvale is a second country. The example company, Example Pantry Co., sells three invented products into them.
+The jurisdictions form two small trees. Northland is a country with three regions. Southvale is a second country, with an aggregate marker (`sv-multi`) for regional bills as a whole. The example company, Example Pantry Co., sells three invented products into them.
 
 ## Try It
 

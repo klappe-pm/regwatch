@@ -1,6 +1,6 @@
 # Use the Web App
 
-This guide opens the Regwatch web app for a project, finds your way around it, and changes the settings it can change. The web app is a local page in your browser that reads the same files as the command line and does what the commands do. Only Run now on the Automations page reaches the network; everything else works with no connection, and nothing is sent anywhere else. It assumes you already have a project with a `regwatch.toml`; if you do not, start with [getting started](../tutorials/getting-started.md).
+This guide opens the Regwatch web app for a project, finds your way around it, and changes the settings it can change. The web app is a local page in your browser that reads the same files as the command line and does what the commands do. Only Run now on the Automations page, and Generate on the Newsletters or Documents page when generated copy is on, reach the network; everything else works with no connection, and nothing else is sent anywhere else. It assumes you already have a project with a `regwatch.toml`; if you do not, start with [getting started](../tutorials/getting-started.md).
 
 ## Open It
 

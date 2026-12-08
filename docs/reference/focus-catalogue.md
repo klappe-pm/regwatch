@@ -21,7 +21,7 @@ The words of each area are generic regulatory vocabulary. They name no company, 
 
 ## File Format
 
-A JSON object with an optional `version` and `description`, and a `focus_areas` list. Unknown keys in an entry are errors. The file must be smaller than 1,000,000 bytes.
+A JSON object with an optional `version` and `description`, and a `focus_areas` list. Unknown keys in an entry are errors. The file must be at most 1,000,000 bytes.
 
 | key | required | rule |
 | --- | --- | --- |

@@ -38,7 +38,7 @@ The next `ingest` run replaces the candidates file, so work from a run you have 
 
 ## When an Impact Is Flagged
 
-`impact` pairs an obligation with a product because they share a category, a term or a claim, and the product is exposed to the obligation's jurisdiction. The reasons are printed next to each pair.
+`impact` pairs an obligation with a product when they share a category, a term or a claim, one of the product's markets covers the obligation's jurisdiction, and the product's scopes overlap the obligation's scope. The reasons are printed next to each pair.
 
 1. Check that the product record is current. The pairing is only as good as the categories, terms, claims, markets and scopes you recorded for the product.
 2. Read the obligation's source text and decide whether it reaches the product. A shared category is a reason to look, not a finding.

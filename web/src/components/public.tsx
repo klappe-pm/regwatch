@@ -335,7 +335,7 @@ export function PublicSelect({ value, onChange, options }: { value: string; onCh
   );
 }
 
-/** A large checkbox or radio row; the selected one gets the pale blue fill. */
+/** A large checkbox or radio row; the selected one gets the neutral grey fill. */
 export function Choice({
   type = "checkbox",
   name,

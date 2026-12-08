@@ -776,13 +776,13 @@ Button background transitions use (.18s ease-out). The global reduced-motion que
 
 ## Shapes
 
-Tags have the smallest rounded corners; fields and navigation use slightly larger corners; buttons, choices, and notices use the control radius. Context panels use the context radius, product forms use the form radius, and onboarding, pricing, and landing preview panels use the feature radius. Progress indicators and the preview status dot are circles. The red brand mark is a (32px) square with a (9px) corner radius and a white line symbol.
+All controls use the same 8px radius; circles mark dots and step markers. Context panels use the context radius, product forms use the form radius, and onboarding, pricing, and landing preview panels use the feature radius. Progress indicators and the preview status dot are circles. The red brand mark is a (32px) square with a (9px) corner radius and a white line symbol.
 
 ## Components
 
 ### Buttons
 
-Primary buttons pair chartreuse with dark ink, a minimum height of (48px), (14px) semibold type, and a (12px) internal gap. Small buttons use a minimum height of (42px); the narrow header variant becomes (40px) at (540px). The light variant is used against the navy closing section. Outline buttons have a transparent background and a (1px) border. Disabled primary and outline buttons use (.6) opacity and a not-allowed cursor. Text actions use primary-ink and an underline that appears on hover. The local application uses compact (30px) buttons in three tones: primary, secondary and quiet.
+Primary buttons pair chartreuse with dark ink, a minimum height of (48px), (13px) medium type, and a (12px) internal gap. Small buttons use a minimum height of (42px); the narrow header variant becomes (40px) at (540px). The light variant is used against the navy closing section. Outline buttons have a transparent background and a (1px) border. Disabled primary and outline buttons use (.6) opacity and a not-allowed cursor. Text actions use primary-ink and an underline that appears on hover. The local application uses compact (30px) buttons in three tones: primary, secondary and quiet.
 
 All interactive elements retain the global keyboard focus treatment: a (1px) outline with a (2px) offset.
 
@@ -792,15 +792,15 @@ Fields have a white fill, a (1px) control border, a minimum height of (46px), an
 
 ### Tags And Filters
 
-Small tags use (11px) semibold type and compact padding. A warm tag communicates review priority. Update filter buttons use (12px) text and expose selection through `aria-pressed`, with pale blue fill and navy text.
+Small tags use (11px) semibold type and compact padding. A warm tag communicates review priority. Update filter buttons use (12px) text and expose selection through `aria-pressed`, with a neutral grey fill and black text.
 
 ### Panels And Lists
 
-The landing briefing preview has a navy top strip, rounded outer shell, soft shadow, and white content. Synthetic content is visibly labeled. Onboarding uses a bordered white form panel. Workspace review and source lists rely on dividers and row spacing; supporting business context uses a pale filled panel. The briefing-paper view is a square-cornered white document with a line border.
+The landing briefing preview has a black top strip, rounded outer shell, soft shadow, and white content. Synthetic content is visibly labeled. Onboarding uses a bordered white form panel. Workspace review and source lists rely on dividers and row spacing; supporting business context uses a pale filled panel. The briefing-paper view is a square-cornered white document with a line border.
 
 ### Navigation And Progress
 
-Public navigation uses (14px) medium text and underlined hover feedback. Preview workspace navigation uses (13px) text, a pale blue current-page fill, navy current-page text, and `aria-current`. The current onboarding step uses a filled navy circle with white contents; completed steps show a check symbol. The skip link becomes visible on focus.
+Public navigation uses (14px) medium text and underlined hover feedback. Preview workspace navigation uses (13px) text, a neutral grey current-page fill, black current-page text, and `aria-current`. The current onboarding step uses a filled navy circle with white contents; completed steps show a check symbol. The skip link becomes visible on focus.
 
 ### Brand
 

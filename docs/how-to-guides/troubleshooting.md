@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This guide collects known failure modes and their fixes, one problem per heading, so you can match the message you see and act on it. Every failure prints a line that starts with `error:` and exits with a status from the table in the [cli reference](../reference/cli.md). If your problem is not here, see [support](../../SUPPORT.md) for where to ask.
+This guide collects known failure modes and their fixes, one problem per heading, so you can match the message you see and act on it. Every command failure prints a line that starts with `error:`, except `validate`, which prints one `ERROR` line per problem and a `regwatch validate: errors=N` summary, and exits with a status from the table in the [cli reference](../reference/cli.md). If your problem is not here, see [support](../../SUPPORT.md) for where to ask.
 
 ## Cannot Read Configuration File
 
