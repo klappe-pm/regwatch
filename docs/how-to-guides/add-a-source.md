@@ -79,7 +79,7 @@ From now on `check` reports `CHANGED` when the signal differs from this baseline
 
 ## Schedule the Check
 
-regwatch runs when you run it and does not install a scheduler. To check on a schedule, run `capture` and then `check` from your own scheduler, such as cron. Add `--exit-code` to `check` so the job can alert on exit status 3:
+regwatch runs when you run it. To run it on a schedule, install one with `regwatch schedule --install` (see [schedule runs](schedule-runs.md)). To check on a schedule, run `capture` and then `check` from your own scheduler, such as cron. Add `--exit-code` to `check` so the job can alert on exit status 3:
 
 ```bash
 regwatch --config ~/my-register/regwatch.toml capture

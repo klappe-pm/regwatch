@@ -10,7 +10,7 @@ regwatch --config ~/my-register/regwatch.toml premium on
 
 ## Set the Design Specification
 
-Set the design on the Settings page of `regwatch ui`, which shows a preview swatch and warns when a colour is too light, or write the `[document]` table yourself. Both colours must reach a contrast of 4.5:1 against white, so text in them stays readable. The font is one of ten that every computer has. The logo is a PNG or an SVG inside the project folder.
+Set the design on the Settings page of `regwatch ui`, which shows a preview swatch and warns when a colour is too light, or write the `[document]` table yourself. Both colours must reach a contrast of 4.5:1 against white, so text in them stays readable. The font is one of ten fixed choices, each with a fallback stack. The logo is a PNG or an SVG inside the project folder.
 
 ```toml
 [document]

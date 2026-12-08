@@ -129,7 +129,7 @@ The changed source is flagged for a person to read. regwatch has not changed you
 
 ## Flag Candidate Impacts
 
-Impact analysis joins each obligation to each product in the portfolio and flags the pairs a person should look at:
+Impact analysis checks each obligation against each product in the portfolio and flags the pairs that share a category, term or claim, are sold into the obligation's jurisdiction, and share its scope:
 
 ```bash
 regwatch --config ~/regwatch-demo/regwatch.toml impact --severity act-now
