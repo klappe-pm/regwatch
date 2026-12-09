@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-label="Bevwatch logo: a beverage can with an eye emblem and a Bevwatch label">
+  <rect width="1200" height="1200" fill="#b33a36"/>
+  <ellipse cx="600" cy="1010" rx="250" ry="34" fill="#7f2623"/>
+  <path d="M380 300q0-50 40-70h360q40 20 40 70v620q0 50-40 70H420q-40-20-40-70z" fill="#f4efe6"/>
+  <path d="M380 300q0-50 40-70h60v760h-60q-40-20-40-70z" fill="#d9d2c4"/>
+  <path d="M740 230h40q40 20 40 70v620q0 50-40 70h-40z" fill="#e6dfd2"/>
+  <ellipse cx="600" cy="230" rx="182" ry="34" fill="#c9c2b4"/>
+  <ellipse cx="600" cy="230" rx="150" ry="24" fill="#aaa294"/>
+  <ellipse cx="630" cy="232" rx="46" ry="11" fill="#f4efe6"/>
+  <rect x="380" y="400" width="440" height="430" fill="#162233"/>
+  <rect x="380" y="400" width="440" height="16" fill="#3ddc84"/>
+  <rect x="380" y="814" width="440" height="16" fill="#3ddc84"/>
+  <path d="M470 560q130-120 260 0q-130 120-260 0z" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
+  <circle cx="600" cy="560" r="44" fill="#3ddc84"/>
+  <text x="600" y="745" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="70" letter-spacing="1" fill="#fff" text-anchor="middle">BEVWATCH</text>
+</svg>
